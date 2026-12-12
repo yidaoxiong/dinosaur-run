@@ -1,67 +1,67 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-build="pixel-2.0">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#f7f7f7">
-  <title>霸王龙跑酷</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#66cbf6">
+  <title>霸王龙跑酷 · Dino Run</title>
+  <link rel="stylesheet" href="styles.css?v=2.0">
 </head>
 <body>
-  <main class="game-shell">
-    <header class="hud-panel">
-      <div class="brand-block">
-        <p class="eyebrow">Dino Runner</p>
-        <h1>霸王龙跑酷</h1>
-        <p class="subcopy">空格开始或重开，J 跳跃，S 蹲下，K 加速。场景会自动在沙漠、城市、海面和空中之间切换。</p>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <!-- Lucide icons, license in lucide-license.txt -->
+    <symbol id="volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol>
+    <symbol id="volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" /><path d="m16.5 14.5 5-5" /><path d="m16.5 9.5 5 5" /></symbol>
+    <symbol id="maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M21 8V5a2 2 0 0 0-2-2h-3" /><path d="M3 16v3a2 2 0 0 0 2 2h3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" /></symbol>
+    <symbol id="minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3" /><path d="M21 8h-3a2 2 0 0 1-2-2V3" /><path d="M3 16h3a2 2 0 0 1 2 2v3" /><path d="M16 21v-3a2 2 0 0 1 2-2h3" /></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+    <symbol id="rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol>
+    <symbol id="arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></symbol>
+    <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></symbol>
+    <symbol id="chevrons-right" viewBox="0 0 24 24"><path d="m6 17 5-5-5-5" /><path d="m13 17 5-5-5-5" /></symbol>
+  </svg>
+  <main id="game" data-phase="ready">
+    <canvas id="gameCanvas" aria-label="霸王龙跑酷"></canvas>
+    <header>
+      <div class="meters">
+        <div aria-label="当前里程"><canvas id="flag" width="16" height="16"></canvas>
+          <span id="currentDistance">00000</span><small>m</small></div>
+        <div aria-label="最高里程"><canvas id="cup" width="16" height="16"></canvas>
+          <span id="bestDistance">00000</span><small>m</small></div>
+        <div aria-label="速度"><canvas id="bolt" width="16" height="16"></canvas>
+          <span id="speedValue">000</span><small>km/h</small></div>
       </div>
-
-      <div class="meters" aria-label="游戏数据">
-        <section class="meter-card">
-          <span class="meter-label">当前</span>
-          <strong id="currentDistance">0000</strong>
-          <span>m</span>
-        </section>
-        <section class="meter-card">
-          <span class="meter-label">最高</span>
-          <strong id="bestDistance">0000</strong>
-          <span>m</span>
-        </section>
-        <section class="meter-card">
-          <span class="meter-label">速度</span>
-          <strong id="speedValue">000</strong>
-          <span>km/h</span>
-        </section>
-      </div>
+      <nav aria-label="游戏选项">
+        <button id="pauseButton" aria-label="暂停" title="暂停 (P)" hidden><svg><use href="#pause"/></svg></button>
+        <button id="soundButton" aria-label="关闭音效" title="关闭音效"><svg><use href="#volume-2"/></svg></button>
+        <button id="fullButton" aria-label="全屏" title="全屏"><svg><use href="#maximize"/></svg></button>
+      </nav>
     </header>
-
-    <section class="arena-panel">
-      <canvas id="gameCanvas" aria-label="霸王龙跑酷游戏画布"></canvas>
-
-      <div class="overlay overlay-visible" id="startOverlay">
-        <div class="overlay-card">
-          <p class="overlay-kicker">Ready</p>
-          <h2>按空格开始跑酷</h2>
-          <p>地面躲避仙人掌和飞鸟；海上在船之间跳跃并划桨越过鲸；空中驾驶直升机升降躲避障碍。</p>
-        </div>
-      </div>
-
-      <div class="overlay" id="gameOverOverlay">
-        <div class="overlay-card">
-          <p class="overlay-kicker">Game Over</p>
-          <h2>本局结束</h2>
-          <p id="finalDistanceText">本局前进 0 m</p>
-          <p>按空格重新开始。</p>
-        </div>
-      </div>
-
-      <div class="corner-status">
-        <span id="sceneBadge">沙漠 / 白天</span>
-        <span id="controlBadge">J 跳跃 · S 蹲下 · K 加速</span>
-      </div>
+    <section id="menu" aria-live="polite">
+      <h1><canvas id="logo" aria-label="Dino Run"></canvas></h1>
+      <div id="summary" hidden></div>
+      <button id="startButton" title="开始游戏 (空格)">
+        <svg><use href="#play"/></svg><span>开始游戏</span>
+      </button>
     </section>
+    <footer>
+      <div class="route">
+        <canvas id="sceneIcon" width="24" height="20"></canvas>
+        <div>
+          <strong id="sceneBadge">赤岩沙漠</strong>
+          <div id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button data-action="jump" title="跳跃 (J / ↑)"><svg><use href="#arrow-up"/></svg><span>跳跃</span></button>
+        <button data-action="duck" title="蹲下 (S / ↓)"><svg><use href="#arrow-down"/></svg><span>蹲下</span></button>
+        <button data-action="boost" title="加速 (K / →)"><svg><use href="#chevrons-right"/></svg><span>加速</span></button>
+      </div>
+    </footer>
   </main>
-
-  <script src="game.js"></script>
+  <script src="course.js?v=2.0"></script>
+  <script src="pixels.js?v=2.0"></script>
+  <script src="game.js?v=2.0"></script>
 </body>
 </html>
